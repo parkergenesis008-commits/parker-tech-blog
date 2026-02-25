@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Quantitative Trading Tutorial - Parker Tech</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e40af;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --code-bg: #0f172a;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--light);
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            border-radius: 0 0 20px 20px;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .meta {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+        
+        .content {
+            background: white;
+            border-radius: 15px;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            margin-bottom: 3rem;
+        }
+        
+        h2 {
+            color: var(--primary);
+            margin: 2rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        h3 {
+            color: var(--dark);
+            margin: 1.5rem 0 1rem;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        pre {
+            background: var(--code-bg);
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        code {
+            background: #f1f5f9;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 0.9rem;
+        }
+        
+        pre code {
+            background: none;
+            padding: 0;
+        }
+        
+        ul, ol {
+            margin: 1rem 0 1rem 2rem;
+            color: var(--dark);
+        }
+        
+        li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .note {
+            background: #f0f9ff;
+            border-left: 4px solid var(--primary);
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .warning {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            margin: 1rem 0;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+        
+        .cta {
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+            margin: 3rem 0;
+        }
+        
+        footer {
+            text-align: center;
+            color: var(--gray);
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            header {
+                padding: 2rem 1rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">🤖 Parker Tech</div>
+        <h1>Python Quantitative Trading: From Zero to Automated System</h1>
+        <div class="meta">Free Tutorial • Complete Beginner's Guide • Includes Working Code</div>
+    </header>
+    
+    <div class="container">
+        <div class="content">
+            <h2>Introduction</h2>
+            <p>Welcome to this comprehensive guide on building your first quantitative trading system with Python. In this tutorial, I'll walk you through creating a complete automated trading system from scratch.</p>
+            
+            <div class="note">
+                <strong>Note:</strong> This is a beginner-friendly tutorial. No prior trading experience required, but basic Python knowledge is helpful.
+            </div>
+            
+            <h2>What You'll Build</h2>
+            <ul>
+                <li>✅ Data fetching from free APIs</li>
+                <li>✅ Technical indicators calculation</li>
+                <li>✅ Trading strategy implementation</li>
+                <li>✅ Backtesting system</li>
+                <li>✅ Risk management module</li>
+                <li>✅ Basic automated execution</li>
+            </ul>
+            
+            <h2>Step 1: Setup Your Environment</h2>
+            
+            <h3>Install Required Packages</h3>
+            <pre><code>pip install pandas numpy matplotlib yfinance backtrader ta</code></pre>
+            
+            <h3>Create Project Structure</h3>
+            <pre><code>quant_trading_system/
+├── data_fetcher.py
+├── indicators.py
+├── strategy.py
+├── backtester.py
+├── risk_manager.py
+└── main.py</code></pre>
+            
+            <h2>Step 2: Data Fetching Module</h2>
+            
+            <p>Create <code>data_fetcher.py</code>:</p>
+            <pre><code>import yfinance as yf
+import pandas as pd
+from datetime import datetime, timedelta
+
+class DataFetcher:
+    def __init__(self):
+        self.cache = {}
+    
+    def get_stock_data(self, symbol, period="1y", interval="1d"):
+        """Fetch stock data from Yahoo Finance"""
+        try:
+            ticker = yf.Ticker(symbol)
+            df = ticker.history(period=period, interval=interval)
+            
+            # Calculate additional metrics
+            df['Returns'] = df['Close'].pct_change()
+            df['Log_Returns'] = np.log(df['Close'] / df['Close'].shift(1))
+            
+            return df
+        except Exception as e:
+            print(f"Error fetching data for {symbol}: {e}")
+            return None
+    
+    def get_multiple_symbols(self, symbols, **kwargs):
+        """Fetch data for multiple symbols"""
+        data = {}
+        for symbol in symbols:
+            data[symbol] = self.get_stock_data(symbol, **kwargs)
+        return data</code></pre>
+            
+            <h2>Step 3: Technical Indicators</h2>
+            
+            <p>Create <code>indicators.py</code>:</p>
+            <pre><code>import pandas as pd
+import numpy as np
+import ta
+
+class TechnicalIndicators:
+    @staticmethod
+    def calculate_sma(df, window=20):
+        """Calculate Simple Moving Average"""
+        return df['Close'].rolling(window=window).mean()
+    
+    @staticmethod
+    def calculate_ema(df, window=20):
+        """Calculate Exponential Moving Average"""
+        return df['Close'].ewm(span=window, adjust=False).mean()
+    
+    @staticmethod
+    def calculate_rsi(df, window=14):
+        """Calculate Relative Strength Index"""
+        delta = df['Close'].diff()
+        gain = (delta.where(delta > 0, 0)).rolling(window=window).mean()
+        loss = (-delta.where(delta < 0, 0)).rolling(window=window).mean()
+        rs = gain / loss
+        rsi = 100 - (100 / (1 + rs))
+        return rsi
+    
+    @staticmethod
+    def calculate_macd(df, fast=12, slow=26, signal=9):
+        """Calculate MACD"""
+        exp1 = df['Close'].ewm(span=fast, adjust=False).mean()
+        exp2 = df['Close'].ewm(span=slow, adjust=False).mean()
+        macd = exp1 - exp2
+        signal_line = macd.ewm(span=signal, adjust=False).mean()
+        histogram = macd - signal_line
+        return macd, signal_line, histogram
+    
+    @staticmethod
+    def calculate_bollinger_bands(df, window=20, num_std=2):
+        """Calculate Bollinger Bands"""
+        sma = df['Close'].rolling(window=window).mean()
+        std = df['Close'].rolling(window=window).std()
+        upper_band = sma + (std * num_std)
+        lower_band = sma - (std * num_std)
+        return upper_band, sma, lower_band</code></pre>
+            
+            <h2>Step 4: Trading Strategy</h2>
+            
+            <p>Create <code>strategy.py</code>:</p>
+            <pre><code>class MeanReversionStrategy:
+    def __init__(self, rsi_oversold=30, rsi_overbought=70, bb_std=2):
+        self.rsi_oversold = rsi_oversold
+        self.rsi_overbought = rsi_overbought
+        self.bb_std = bb_std
+    
+    def generate_signals(self, df):
+        """Generate trading signals based on mean reversion"""
+        signals = pd.DataFrame(index=df.index)
+        signals['price'] = df['Close']
+        
+        # Calculate indicators
+        signals['rsi'] = TechnicalIndicators.calculate_rsi(df)
+        upper_band, middle_band, lower_band = TechnicalIndicators.calculate_bollinger_bands(df)
+        signals['upper_band'] = upper_band
+        signals['lower_band'] = lower_band
+        
+        # Generate signals
+        signals['signal'] = 0  # 0: hold, 1: buy, -1: sell
+        
+        # Buy signal: RSI oversold OR price below lower Bollinger Band
+        buy_condition = (
+            (signals['rsi'] < self.rsi_oversold) |
+            (signals['price'] < signals['lower_band'])
+        )
+        signals.loc[buy_condition, 'signal'] = 1
+        
+        # Sell signal: RSI overbought OR price above upper Bollinger Band
+        sell_condition = (
+            (signals['rsi'] > self.rsi_overbought) |
+            (signals['price'] > signals['upper_band'])
+        )
+        signals.loc[sell_condition, 'signal'] = -1
+        
+        return signals</code></pre>
+            
+            <div class="warning">
+                <strong>Important:</strong> This is a simple educational strategy. Always backtest thoroughly before using real money.
+            </div>
+            
+            <h2>Step 5: Backtesting System</h2>
+            
+            <p>Create <code>backtester.py</code>:</p>
+            <pre><code>import pandas as pd
+import numpy as np
+
+class Backtester:
+    def __init__(self, initial_capital=10000, commission=0.001):
+        self.initial_capital = initial_capital
+        self.commission = commission
+        self.results = {}
+    
+    def run_backtest(self, signals, prices):
+        """Run backtest on generated signals"""
+        capital = self.initial_capital
+        position = 0
+        trades = []
+        
+        for i in range(1, len(signals)):
+            current_signal = signals.iloc[i]['signal']
+            current_price = prices.iloc[i]
+            
+            # Execute buy signal
+            if current_signal == 1 and position == 0:
+                position = capital / current_price
+                capital = 0
+                trades.append({
+                    'date': signals.index[i],
+                    'type': 'BUY',
+                    'price': current_price,
+                    'position': position
+                })
+            
+            # Execute sell signal
+            elif current_signal == -1 and position > 0:
+                capital = position * current_price * (1 - self.commission)
+                trades.append({
+                    'date': signals.index[i],
+                    'type': 'SELL',
+                    'price': current_price,
+                    'capital': capital
+                })
+                position = 0
+        
+        # Calculate final results
+        if position > 0:
+            final_value = position * prices.iloc[-1]
+        else:
+            final_value = capital
+        
+        total_return = (final_value - self.initial_capital) / self.initial_capital * 100
+        
+        self.results = {
+            'initial_capital': self.initial_capital,
+            'final_value': final_value,
+            'total_return': total_return,
+            'num_trades': len(trades),
+            'trades': trades
+        }
+        
+        return self.results
+    
+    def print_results(self):
+        """Print backtest results"""
+        print("=" * 50)
+        print("BACKTEST RESULTS")
+        print("=" * 50)
+        print(f"Initial Capital: ${self.results['initial_capital']:,.2f}")
+        print(f"Final Value: ${self.results['final_value']:,.2f}")
+        print(f"Total Return: {self.results['total_return']:.2f}%")
+        print(f"Number of Trades: {self.results['num_trades']}")
+        print("=" * 50)</code></pre>
+            
+            <h2>Step 6: Putting It All Together</h2>
+            
+            <p>Create <code>main.py</code>:</p>
+            <pre><code>from data_fetcher import DataFetcher
+from indicators import TechnicalIndicators
+from strategy import MeanReversionStrategy
+from backtester import Backtester
+import matplotlib.pyplot as plt
+
+def main():
+    print("Starting Quantitative Trading System...")
+    
+    # 1. Fetch data
+    fetcher = DataFetcher()
+    df = fetcher.get_stock_data("AAPL", period="6mo")
+    
+    if df is None:
+        print("Failed to fetch data")
+        return
+    
+    # 2. Calculate indicators
+    df['SMA_20'] = TechnicalIndicators.calculate_sma(df, 20)
+    df['RSI_14'] = TechnicalIndicators.calculate_rsi(df, 14)
+    
+    # 3. Generate signals
+    strategy = MeanReversionStrategy()
+    signals = strategy.generate_signals(df)
+    
+    # 4. Run backtest
+    backtester = Backtester(initial_capital=10000)
+    results = backtester.run_backtest(signals, df['Close'])
+    backtester.print_results()
+    
+    # 5. Plot results
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(12, 8))
+    
+    # Price and signals
+    ax1.plot(df.index, df['Close'], label='Price', alpha=0.7)
+    ax1.plot(df.index, df['SMA_20'], label='SMA 20', alpha=0.7)
+    
+    # Plot buy/sell signals
+    buy_signals = signals[signals['signal'] == 1]
+    sell_signals = signals[signals['signal'] == -1]
+    
+    ax1.scatter(buy_signals.index, df.loc[buy_signals.index, 'Close'], 
+                color='green', marker='^', s=100, label='Buy Signal')
+    ax1.scatter(sell_signals.index, df.loc[sell_signals.index, 'Close'], 
+                color='red', marker='v', s=100, label='Sell Signal')
+    
+    ax1.set_title('AAPL Price with Trading Signals')
+    ax1.set_ylabel('Price ($)')
+    ax1.legend()
+    ax1.grid(True, alpha=0.3)
+    
+    # RSI
+    ax2.plot(df.index, df['RSI_14'], label='RSI 14', color='purple')
+    ax2.axhline(y=70, color='red', linestyle='--', alpha=0.5, label='Overbought')
+    ax2.axhline(y=30, color='green', linestyle='--', alpha=0.5, label='Oversold')
+    ax2.set_title('Relative Strength Index (RSI)')
+    ax2.set_ylabel('RSI')
+    ax2.set_xlabel('Date')

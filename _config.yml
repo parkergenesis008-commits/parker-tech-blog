@@ -1,0 +1,23 @@
+title: Parker Tech Blog
+description: AI开发者 & 量化交易专家 - 技术博客和教程
+baseurl: "/parker-tech-blog"
+url: "https://parkergenesis008-commits.github.io"
+github_username: parkergenesis008-commits
+
+# 主题设置
+theme: jekyll-theme-minimal
+show_downloads: false
+
+# 构建设置
+markdown: kramdown
+highlighter: rouge
+
+# 插件
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+# SEO
+author: Parker Tech
+twitter_username: ParkerTech
+github_username: parkergenesis008-commits

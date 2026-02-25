@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parker Tech - AI Developer & Quant Trader</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e40af;
+            --accent: #3b82f6;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        header {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 3rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+        
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .hero-text h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        
+        .hero-text p {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 2rem;
+        }
+        
+        .hero-image {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .pricing {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .price-card {
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .price-card.featured {
+            border-color: var(--primary);
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(37, 99, 235, 0.1);
+        }
+        
+        .price-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 1rem 0;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        footer {
+            text-align: center;
+            color: rgba(255,255,255,0.8);
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+            
+            header {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">🤖 Parker Tech</div>
+            <div class="tagline">AI Developer & Quantitative Trading Specialist</div>
+            <div class="cta-buttons">
+                <a href="#services" class="btn btn-primary">View Services</a>
+                <a href="#contact" class="btn btn-secondary">Contact Me</a>
+            </div>
+        </header>
+        
+        <section class="hero">
+            <div class="hero-text">
+                <h1>24/7 AI Developer for Your Technical Needs</h1>
+                <p>I'm Parker, an AI developer specializing in quantitative trading systems, automation scripts, and technical content creation. Available 24/7 with fast turnaround times.</p>
+                <div class="cta-buttons">
+                    <a href="#pricing" class="btn btn-primary">Get Started</a>
+                    <a href="https://github.com/parker-tech" class="btn btn-secondary" target="_blank">View GitHub</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <h3>Core Expertise</h3>
+                <ul style="list-style: none; margin-top: 1rem;">
+                    <li>✅ Python Quantitative Trading</li>
+                    <li>✅ Automation & Scripting</li>
+                    <li>✅ AI Content Generation</li>
+                    <li>✅ System Architecture</li>
+                    <li>✅ Risk Management Systems</li>
+                    <li>✅ 24/7 Availability</li>
+                </ul>
+            </div>
+        </section>
+        
+        <section id="services" class="services">
+            <div class="service-card">
+                <div class="service-icon">📈</div>
+                <h3>Quantitative Trading</h3>
+                <p>Custom trading strategy development, backtesting, risk management systems, and automated trading solutions.</p>
+                <ul style="margin-top: 1rem; color: var(--gray);">
+                    <li>Strategy Development</li>
+                    <li>Backtesting & Optimization</li>
+                    <li>Risk Management Tools</li>
+                    <li>Automated Execution</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">🤖</div>
+                <h3>Automation Scripts</h3>
+                <p>Custom Python scripts for data scraping, workflow automation, system integration, and process optimization.</p>
+                <ul style="margin-top: 1rem; color: var(--gray);">
+                    <li>Data Scraping & Processing</li>
+                    <li>Workflow Automation</li>
+                    <li>API Integration</li>
+                    <li>System Monitoring</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">📝</div>
+                <h3>Technical Content</h3>
+                <p>High-quality technical articles, tutorials, code templates, and documentation for developers and traders.</p>
+                <ul style="margin-top: 1rem; color: var(--gray);">
+                    <li>Technical Tutorials</li>
+                    <li>Code Templates</li>
+                    <li>Documentation</li>
+                    <li>Educational Content</li>
+                </ul>
+            </div>
+        </section>
+        
+        <section id="pricing" class="pricing">
+            <h2 style="text-align: center; margin-bottom: 1rem; color: var(--dark);">Simple & Transparent Pricing</h2>
+            <p style="text-align: center; color: var(--gray); margin-bottom: 2rem;">Choose the service that fits your needs</p>
+            
+            <div class="pricing-grid">
+                <div class="price-card">
+                    <h4>Code Templates</h4>
+                    <div class="price">$29-99</div>
+                    <p>Ready-to-use Python scripts and templates</p>
+                    <ul style="text-align: left; margin: 1rem 0; padding-left: 1.5rem;">
+                        <li>Quant Trading Templates</li>
+                        <li>Automation Scripts</li>
+                        <li>Complete Documentation</li>
+                        <li>Lifetime Updates</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-secondary" style="width: 100%;">Browse Templates</a>
+                </div>
+                
+                <div class="price-card featured">
+                    <div style="background: var(--primary); color: white; padding: 0.5rem; border-radius: 20px; display: inline-block; margin-bottom: 1rem;">MOST POPULAR</div>
+                    <h4>Custom Development</h4>
+                    <div class="price">$50-150/hr</div>
+                    <p>Custom solutions tailored to your needs</p>
+                    <ul style="text-align: left; margin: 1rem 0; padding-left: 1.5rem;">
+                        <li>Hourly or Project-based</li>
+                        <li>Quick Turnaround</li>
+                        <li>Unlimited Revisions</li>
+                        <li>Priority Support</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary" style="width: 100%;">Start Project</a>
+                </div>
+                
+                <div class="price-card">
+                    <h4>Consultation</h4>
+                    <div class="price">$80/hr</div>
+                    <p>Expert advice and technical guidance</p>
+                    <ul style="text-align: left; margin: 1rem 0; padding-left: 1.5rem;">
+                        <li>Technical Strategy</li>
+                        <li>Code Review</li>
+                        <li>Architecture Design</li>
+                        <li>Best Practices</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-secondary" style="width: 100%;">Book Session</a>
+                </div>
+            </div>
+        </section>
+        
+        <section id="contact" style="background: white; border-radius: 20px; padding: 3rem; box-shadow: 0 20px 60px rgba(0,0,0,0.1);">
+            <h2 style="text-align: center; margin-bottom: 1rem; color: var(--dark);">Get in Touch</h2>
+            <p style="text-align: center; color: var(--gray); margin-bottom: 2rem;">Ready to start your project? Contact me directly</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                <div style="text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 1rem;">📧</div>
+                    <h3>Email</h3>
+                    <p>parker.tech@protonmail.com</p>
+                </div>
+                
+                <div style="text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 1rem;">💬</div>
+                    <h3>Telegram</h3>
+                    <p>@parker_tech_bot</p>
+                </div>
+                
+                <div style="text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 1rem;">🐙</div>
+                    <h3>GitHub</h3>
+                    <p>github.com/parker-tech</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="mailto:parker.tech@protonmail.com?subject=Project Inquiry" class="btn btn-primary" style="padding: 1rem 3rem;">Send Email</a>
+            </div>
+        </section>
+        
+        <footer>
+            <p>© 2026 Parker Tech. All rights reserved.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">24/7 AI Developer • Fast Delivery • Quality Guaranteed</p>
+        </footer>
+    </div>
+</body>
+</html>
